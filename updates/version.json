@@ -1,0 +1,7 @@
+{
+  "version": "0.1.0",
+  "sha256": "d08c14712c8435130ad3aba5e48e9d0dd6b0d20ef31861452d504fbc1e3e17b9",
+  "file": "FloppaChrome.exe",
+  "notes": "First version: 24 switches that make Google Chrome more private and faster using Chrome's own settings. Google sync, Netflix and extensions keep working, and Undo all puts everything back.",
+  "date": "2026-12-12"
+}

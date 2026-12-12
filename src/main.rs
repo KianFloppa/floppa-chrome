@@ -1,0 +1,54 @@
+#![windows_subsystem = "windows"]
+//! Floppa Chrome - makes Google Chrome private and fast using Chrome's own enterprise policies.
+//! Sync, Netflix (Widevine) and extensions like Claude in Chrome keep working; everything is reversible.
+
+mod boosts;
+mod chrome;
+mod reg;
+mod ui;
+mod update;
+
+pub const VERSION: &str = env!("CARGO_PKG_VERSION");
+
+fn main() -> eframe::Result<()> {
+    unsafe {
+        windows_sys::Win32::UI::HiDpi::SetProcessDpiAwarenessContext(windows_sys::Win32::UI::HiDpi::DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
+        // one copy at a time
+        use windows_sys::Win32::Foundation::{GetLastError, ERROR_ALREADY_EXISTS};
+        use windows_sys::Win32::System::Threading::CreateMutexW;
+        let name: Vec<u16> = "Local\\FloppaChromeSingleInstance\0".encode_utf16().collect();
+        // right after an update the old copy may still be closing: wait for it (max 10 s)
+        let after_update = std::env::args().any(|a| a == "--after-update");
+        let mut tries = if after_update { 40 } else { 0 };
+        let _m = loop {
+            let m = CreateMutexW(std::ptr::null(), 0, name.as_ptr());
+            if GetLastError() != ERROR_ALREADY_EXISTS || tries == 0 {
+                break m;
+            }
+            windows_sys::Win32::Foundation::CloseHandle(m);
+            tries -= 1;
+            std::thread::sleep(std::time::Duration::from_millis(250));
+        };
+        if GetLastError() == ERROR_ALREADY_EXISTS {
+            use windows_sys::Win32::UI::WindowsAndMessaging::{FindWindowW, SetForegroundWindow, ShowWindow, SW_RESTORE};
+            let title: Vec<u16> = format!("Floppa Chrome v{VERSION}\0").encode_utf16().collect();
+            let w = FindWindowW(std::ptr::null(), title.as_ptr());
+            if !w.is_null() {
+                ShowWindow(w, SW_RESTORE);
+                SetForegroundWindow(w);
+            }
+            return Ok(());
+        }
+    }
+    std::thread::spawn(update::cleanup_old);
+    let icon = include_bytes!("../assets/icon256.rgba");
+    let options = eframe::NativeOptions {
+        viewport: eframe::egui::ViewportBuilder::default()
+            .with_title(format!("Floppa Chrome v{VERSION}"))
+            .with_inner_size([860.0, 700.0])
+            .with_min_inner_size([640.0, 480.0])
+            .with_icon(eframe::egui::IconData { rgba: icon.to_vec(), width: 256, height: 256 }),
+        ..Default::default()
+    };
+    eframe::run_native("Floppa Chrome", options, Box::new(|cc| Ok(Box::new(ui::App::new(cc)))))
+}

@@ -1,0 +1,5 @@
+# Cloudflare Pages settings for floppachrome.pages.dev (project "floppachrome").
+# The site and the app's update files are the folder updates/.
+name = "floppachrome"
+pages_build_output_dir = "updates"
+compatibility_date = "2026-12-12"

@@ -9,6 +9,8 @@ mod ui;
 mod update;
 
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
+/// shown once after the app updated itself
+pub const WHATS_NEW: &str = "New While gaming group: background tabs freeze and wake up less, no background network or time checks, and optional switches that make Chrome give way to your game, limit its RAM, and stop Cast and autoplay. The app now also checks for updates every 30 minutes while it's open.";
 
 fn main() -> eframe::Result<()> {
     unsafe {

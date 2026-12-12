@@ -200,7 +200,7 @@ def home():
 <div class="wrap"><div class="facts">
 <a class="fact" href="/features/"><b>Every switch reversible</b><span>{N} switches, {N_REC} recommended with one click. The old value is saved first, and "Undo all" puts Chrome back exactly how it was.</span></a>
 <a class="fact" href="/safety/"><b>Nothing you use breaks</b><span>Google sync, sign-in, Netflix and Spotify, Safe Browsing and your extensions are never touched.</span></a>
-<a class="fact" href="/patch-notes/"><b>Updates itself</b><span>It checks for a new version every time it starts, installs it and restarts (you can switch that off). {len(LOG)} {"version" if len(LOG) == 1 else "versions"} so far.</span></a>
+<a class="fact" href="/patch-notes/"><b>Updates itself</b><span>It checks for a new version when it starts and every 30 minutes, installs it and restarts (you can switch that off). {len(LOG)} {"version" if len(LOG) == 1 else "versions"} so far.</span></a>
 </div></div>
 <div class="wrap"><div class="support">
 <p><b>Free, no ads, no account.</b> Made by KianFloppa. Support on Patreon means more time for Floppa Chrome and my other game projects and content.</p>
@@ -338,7 +338,7 @@ def patch_notes():
     older_html = f'<details class="older"><summary>Older versions ({len(LOG) - 10})</summary><ul class="notes">{older}</ul></details>' if older else ""
     main = f"""<div class="wrap narrow">
 <h1>Patch notes</h1>
-<p class="lede">The app checks for a new version every time it starts, then updates and restarts itself. Automatic checks can be switched off next to the version line; then it only checks when you press "Check for updates".</p>
+<p class="lede">The app checks for a new version when it starts and every 30 minutes while it's open, then updates and restarts itself. Automatic checks can be switched off next to the version line; then it only checks when you press "Check for updates".</p>
 <ul class="notes">{newest}</ul>
 {older_html}
 </div>"""
@@ -381,7 +381,7 @@ def privacy():
 <h2>4. Download and update counter</h2>
 <p>When you download FloppaChrome.exe from this site, or when the app downloads an update of itself, a counter adds one, once per device per day, using the same daily one-way code as above. Only the totals are kept (past 30 days and all time). Legal basis: Art. 6(1)(f) GDPR.</p>
 <h2>5. The app</h2>
-<p>Floppa Chrome runs on your PC. What it saves (the old value of every Chrome setting it changed, which settings were on before it ran, and your update setting) stays on your PC in <code>C:\\ProgramData\\FloppaChrome</code>. The app contacts only this website: it reads <code>/version.json</code> when it starts (or only when you press "Check for updates", if automatic checks are switched off), and downloads an update from here when there is one. Those requests carry your IP address and the app's name and version, and are handled as in sections 2 and 4. It sends no telemetry, no crash reports and nothing about your PC or your browsing. If you switch on the uBlock Origin Lite boost, Chrome itself downloads that extension from the Chrome Web Store.</p>
+<p>Floppa Chrome runs on your PC. What it saves (the old value of every Chrome setting it changed, which settings were on before it ran, and your update setting) stays on your PC in <code>C:\\ProgramData\\FloppaChrome</code>. The app contacts only this website: it reads <code>/version.json</code> when it starts and every 30 minutes while it's open (or only when you press "Check for updates", if automatic checks are switched off), and downloads an update from here when there is one. Those requests carry your IP address and the app's name and version, and are handled as in sections 2 and 4. It sends no telemetry, no crash reports and nothing about your PC or your browsing. If you switch on the uBlock Origin Lite boost, Chrome itself downloads that extension from the Chrome Web Store.</p>
 <h2>6. Links to other sites</h2>
 <p>Links to GitHub, Patreon, Discord, floppaland.com and the imprint provider send nothing until you click them. Then their own privacy policies apply.</p>
 <h2>7. Email</h2>
@@ -507,7 +507,7 @@ def sitemap_and_more():
     cats = ", ".join(f'{CAT_TEXT_SHORT[c]} ({sum(b["cat"] == c for b in BOOSTS)})' for c in CAT_ORDER)
     write("llms.txt", f"""# Floppa Chrome
 
-> Floppa Chrome is a free, open-source (MIT) Windows app by KianFloppa that makes Google Chrome more private and faster using only Chrome's official enterprise policies. It has {N} switches ({N_REC} recommended, {N - N_REC} optional), each showing whether Chrome already had the setting, saving the old value and putting it back when switched off; "Undo all" restores everything. It never touches Google sync, sign-in, Widevine (Netflix), Safe Browsing or extension rules. Newest version: {VER} ({UPDATED}). It updates itself when it starts. Not affiliated with Google.
+> Floppa Chrome is a free, open-source (MIT) Windows app by KianFloppa that makes Google Chrome more private and faster using only Chrome's official enterprise policies. It has {N} switches ({N_REC} recommended, {N - N_REC} optional), each showing whether Chrome already had the setting, saving the old value and putting it back when switched off; "Undo all" restores everything. It never touches Google sync, sign-in, Widevine (Netflix), Safe Browsing or extension rules. Newest version: {VER} ({UPDATED}). It updates itself (on start and every 30 minutes). Not affiliated with Google.
 
 Areas: {cats}.
 

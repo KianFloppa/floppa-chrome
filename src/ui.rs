@@ -10,6 +10,7 @@ const RED: Color32 = Color32::from_rgb(230, 80, 70);
 const AMBER: Color32 = Color32::from_rgb(235, 180, 60);
 const BLUE: Color32 = Color32::from_rgb(120, 200, 255);
 const GREY: Color32 = Color32::from_gray(150);
+const UPDATE_EVERY: Duration = Duration::from_secs(30 * 60);
 
 pub struct App {
     list: &'static [Boost],
@@ -27,6 +28,10 @@ pub struct App {
     fb: Vec<String>,
     upd: Arc<Mutex<update::State>>,
     upd_ready_at: Option<Instant>,
+    /// when the last automatic update check started
+    last_check: Instant,
+    /// shown once after the app updated itself
+    whats_new: bool,
 }
 
 impl App {
@@ -54,6 +59,8 @@ impl App {
             fb: Vec::new(),
             upd,
             upd_ready_at: None,
+            last_check: Instant::now(),
+            whats_new: std::env::args().any(|a| a == "--after-update"),
         };
         app.refresh();
         if app.settings.auto_update {
@@ -68,7 +75,8 @@ impl App {
         self.fb = chrome::floppa_boost_values();
     }
 
-    fn check_update(&self, ctx: &egui::Context) {
+    fn check_update(&mut self, ctx: &egui::Context) {
+        self.last_check = Instant::now();
         let st = self.upd.clone();
         let c = ctx.clone();
         *st.lock().unwrap() = update::State::Checking;
@@ -195,6 +203,18 @@ impl App {
                 ui.label(RichText::new("While settings are set, Chrome's menu says \"Managed by your organization\". That is normal and only means these settings are locked in. It disappears after Undo all.").color(GREY).small());
             }
         });
+        if self.whats_new {
+            egui::Frame::group(ui.style()).stroke(egui::Stroke::new(1.0, ACCENT)).show(ui, |ui| {
+                ui.set_width(ui.available_width());
+                ui.horizontal(|ui| {
+                    ui.label(RichText::new(format!("Updated to v{}", crate::VERSION)).strong().color(ACCENT));
+                    if ui.small_button("OK").clicked() {
+                        self.whats_new = false;
+                    }
+                });
+                ui.label(crate::WHATS_NEW);
+            });
+        }
         if let Some((m, ok, t)) = &self.status {
             if t.elapsed() < Duration::from_secs(12) {
                 ui.label(RichText::new(m).color(if *ok { ACCENT } else { RED }));
@@ -219,11 +239,24 @@ impl App {
                 self.check_update(ctx);
             }
             let mut au = self.settings.auto_update;
-            if ui.checkbox(&mut au, RichText::new("Check automatically").small()).changed() {
+            if ui.checkbox(&mut au, RichText::new("Update automatically (on start and every 30 minutes)").small()).changed() {
                 self.settings.auto_update = au;
                 self.settings.save();
+                if au {
+                    self.check_update(ctx);
+                } else if matches!(st, update::State::UpToDate | update::State::Failed(_)) {
+                    *self.upd.lock().unwrap() = update::State::Manual;
+                }
             }
         });
+        // while the app stays open: check again every 30 minutes
+        if self.settings.auto_update && matches!(st, update::State::UpToDate | update::State::Failed(_)) {
+            if self.last_check.elapsed() >= UPDATE_EVERY {
+                self.check_update(ctx);
+            } else {
+                ctx.request_repaint_after(UPDATE_EVERY - self.last_check.elapsed());
+            }
+        }
         if let update::State::Ready(_) = st {
             let t = *self.upd_ready_at.get_or_insert_with(Instant::now);
             if t.elapsed() > Duration::from_millis(1500) {

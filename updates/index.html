@@ -3,45 +3,67 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Floppa Chrome: private, fast Google Chrome</title>
-<meta name="description" content="Free, open-source Windows app that makes Google Chrome more private and faster with Chrome&#x27;s own settings: 24 switches, all reversible. Google sync, Netflix and your extensions keep working.">
+<title>Floppa Chrome: Google Chrome without the tracking</title>
+<meta name="description" content="Free, open-source Windows app that makes Google Chrome more private and faster with Chrome&#x27;s own settings: 24 switches, every one reversible.">
 <link rel="canonical" href="https://floppachrome.pages.dev/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Floppa Chrome: private, fast Google Chrome">
-<meta property="og:description" content="Free, open-source Windows app that makes Google Chrome more private and faster with Chrome&#x27;s own settings: 24 switches, all reversible. Google sync, Netflix and your extensions keep working.">
+<meta property="og:site_name" content="Floppa Chrome">
+<meta property="og:title" content="Floppa Chrome: Google Chrome without the tracking">
+<meta property="og:description" content="Free, open-source Windows app that makes Google Chrome more private and faster with Chrome&#x27;s own settings: 24 switches, every one reversible.">
 <meta property="og:url" content="https://floppachrome.pages.dev/">
+<meta property="og:image" content="https://floppachrome.pages.dev/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Floppa Chrome: Google Chrome, without the tracking">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1a1d21">
 <link rel="icon" type="image/png" href="/favicon.png">
-<link rel="stylesheet" href="/site.css">
+<link rel="alternate" type="application/rss+xml" title="Floppa Chrome patch notes" href="/feed.xml">
+<link rel="preload" href="/fonts/chakra-petch-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=59b7a6f21f">
+<meta name="msvalidate.01" content="9A0A752A0233CA00ADC194C65C154B3F">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Floppa Chrome", "url": "https://floppachrome.pages.dev/", "author": {"@type": "Person", "name": "KianFloppa", "url": "https://kianfloppa.pages.dev/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Floppa Chrome", "description": "Free, open-source Windows app that makes Google Chrome more private and faster with Chrome's own settings: 24 switches, every one reversible.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Windows 10, Windows 11", "softwareVersion": "0.1.0", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "downloadUrl": "https://floppachrome.pages.dev/download/", "fileSize": "7.7 MB", "license": "https://opensource.org/license/mit", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "author": {"@type": "Person", "name": "KianFloppa", "url": "https://kianfloppa.pages.dev/"}, "url": "https://floppachrome.pages.dev/", "image": "https://floppachrome.pages.dev/assets/og.png", "sameAs": ["https://github.com/KianFloppa/floppa-boost"]}</script>
+<script src="/assets/live.js?v=2da0eb39ce" defer></script>
+<script src="/assets/home.js?v=84ec0642c7" defer></script>
 </head>
 <body>
-<header><div class="wrap"><a class="brand" href="/"><img src="/icon.png" alt="" width="32" height="32">FLOPPA <span>CHROME</span></a></div></header>
-<main class="wrap">
-<section class="hero">
-<h1>Google Chrome, <span>without the tracking</span></h1>
-<p class="lead">Floppa Chrome switches off Google's usage reports, AI training on your data, feature tests, promotions and background running, and adds a real adblocker. It only uses Chrome's own official settings, so <b>Google sync, Netflix and Spotify, and all your extensions keep working</b>. Every switch can be flipped back, and "Undo all" puts Chrome back exactly how it was.</p>
-<p><a class="dl" href="/FloppaChrome.exe" download>Download Floppa Chrome v0.1.0</a></p>
-<p class="meta">Windows 10 and 11 &middot; free and open source (MIT) &middot; last update 2026-12-12 &middot; 24 settings, 14 recommended</p>
-<div class="note"><b>Heads up:</b> Windows or your antivirus may warn about the download, because the app is new and not signed with a paid certificate. It also asks for admin rights, because Chrome only reads these settings from the system part of the registry. The full source code is on <a href="https://github.com/KianFloppa/floppa-chrome">GitHub</a>, so anyone can check what it does.</div>
-</section>
-<section>
-<h2>What it changes</h2>
-<h3>Privacy</h3><ul class="boosts"><li><div class="bn">Usage and crash reports off <span class="tag rec">Recommended</span></div><p>Chrome stops sending usage statistics and crash reports to Google.</p></li><li><div class="bn">Visited-page data off <span class="tag rec">Recommended</span></div><p>Turns off &quot;Make searches and browsing better&quot;, which sends the addresses of the pages you open to Google.</p></li><li><div class="bn">Connection reports off <span class="tag rec">Recommended</span></div><p>Chrome stops reporting connection errors and timings of Google sites back to Google.</p></li><li><div class="bn">Call log uploads off <span class="tag rec">Recommended</span></div><p>Google services (Meet and others) can no longer collect logs of your browser calls.</p></li><li><div class="bn">Surveys and feedback off <span class="tag rec">Recommended</span></div><p>No more Chrome surveys pop-ups, Safe Browsing surveys, or the feedback tool.</p></li><li><div class="bn">Cloud spell check off <span class="tag rec">Recommended</span></div><p>What you type is no longer sent to Google for spell checking. The normal spell check on your PC stays on.</p></li><li><div class="bn">Google error-page suggestions off <span class="tag rec">Recommended</span></div><p>When a page doesn&#x27;t load, Chrome no longer asks Google for similar pages.</p></li><li><div class="bn">No AI training on your data <span class="tag rec">Recommended</span></div><p>Chrome&#x27;s AI features keep working, but Google may no longer use your prompts and pages to train its AI.</p></li><li><div class="bn">Feature tests: security fixes only <span class="tag rec">Recommended</span></div><p>Google can no longer try out test features on your Chrome. Critical security and stability fixes still arrive.</p></li><li><div class="bn">Block third-party cookies <span class="tag opt">Optional</span></div><p>Stops ad and tracking companies from following you across sites with cookies.</p><p class="warn">Some logins inside other sites (embedded sign-in, some comment boxes) can stop working.</p></li><li><div class="bn">Hide your local IP in browser calls <span class="tag opt">Optional</span></div><p>Websites can no longer read your home network address through WebRTC.</p><p class="warn">Video and voice calls in the browser can take a bit longer to connect.</p></li><li><div class="bn">No search suggestions while typing <span class="tag opt">Optional</span></div><p>What you type in the address bar is only sent when you press Enter.</p><p class="warn">No suggestions appear while you type.</p></li><li><div class="bn">No page preloading <span class="tag opt">Optional</span></div><p>Chrome stops loading pages in advance that it guesses you might open.</p><p class="warn">Pages open slightly slower.</p></li><li><div class="bn">No payment-method checks by sites <span class="tag opt">Optional</span></div><p>Websites can no longer ask Chrome which payment methods you have saved.</p><p class="warn">Some quick-pay buttons (like Google Pay) may not show up in shops.</p></li></ul><h3>Speed</h3><ul class="boosts"><li><div class="bn">uBlock Origin Lite adblocker <span class="tag rec">Recommended</span></div><p>Adds the uBlock Origin Lite adblocker from the Chrome Web Store. Blocks ads and trackers, so pages load faster. Chrome asks once whether to enable it.</p></li><li><div class="bn">Chrome fully closes <span class="tag rec">Recommended</span></div><p>Chrome stops running in the background after you close it, so games get that RAM and CPU.</p></li><li><div class="bn">Graphics acceleration always on <span class="tag rec">Recommended</span></div><p>Chrome always uses your graphics card for drawing pages and video.</p></li><li><div class="bn">Memory Saver on <span class="tag opt">Optional</span></div><p>Tabs you haven&#x27;t used for a while go to sleep and free their memory.</p><p class="warn">Sleeping tabs reload when you open them again.</p></li><li><div class="bn">Remove the local AI model <span class="tag opt">Optional</span></div><p>Deletes Chrome&#x27;s downloaded on-device AI model (several GB) and stops it from downloading in the background.</p><p class="warn">Chrome features that run AI on your PC stop working.</p></li></ul><h3>Less clutter</h3><ul class="boosts"><li><div class="bn">Promotions and shopping off <span class="tag rec">Recommended</span></div><p>No promotion tabs, media recommendations or price-tracking pop-ups.</p></li><li><div class="bn">New Tab cards off <span class="tag rec">Recommended</span></div><p>The New Tab page no longer shows suggestion cards (recipes, shopping carts and so on).</p></li><li><div class="bn">Gemini in Chrome off <span class="tag opt">Optional</span></div><p>Removes the Gemini button and side panel from Chrome. Other AI extensions are not affected.</p><p class="warn">Gemini can&#x27;t be used inside Chrome anymore (gemini.google.com still works).</p></li><li><div class="bn">AI Mode in the address bar off <span class="tag opt">Optional</span></div><p>Removes Google&#x27;s AI Mode button from the address bar and the New Tab search box.</p></li><li><div class="bn">Experiments icon off <span class="tag opt">Optional</span></div><p>Hides the Chrome Labs flask icon from the toolbar.</p></li></ul>
-</section>
-<section>
-<h2>What it never touches</h2>
-<p>Google sync and sign-in, Widevine (needed for Netflix and Spotify), Safe Browsing, password leak checks and extension rules. Those stay exactly as they are.</p>
-<p>While settings are set, Chrome's menu says "Managed by your organization". That only means these settings are locked in, and it goes away after "Undo all".</p>
-</section>
-<section>
-<h2>Patch notes</h2>
-<ul class="notes"><li><b>v0.1.0</b> <span class="date">2026-12-12</span><br>First version: 24 switches that make Google Chrome more private and faster using Chrome&#x27;s own settings. Google sync, Netflix and extensions keep working, and Undo all puts everything back.</li></ul>
-</section>
-<section class="support">
-<h2>Support</h2>
-<p>Floppa Chrome is free. If it helps you, you can support my game projects and content on <a href="https://patreon.com/kianfloppa">Patreon</a>.</p>
-</section>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="/"><img src="/icon.png" alt="" width="32" height="32">FLOPPA <span>CHROME</span></a>
+<nav aria-label="Main"><a href="/features/">Features</a><a href="/safety/">Safety</a><a href="/patch-notes/">Patch notes</a><a href="/stats/">Stats</a></nav>
+<a class="top-dl" href="/download/">Download</a>
+</div></header>
+<main id="main">
+<div class="wrap hero">
+<div class="hero-text">
+<h1>Google Chrome, without the tracking.</h1>
+<p class="lede">Floppa Chrome switches off Google's usage reports, AI training on your data, feature tests, promotions and background running, and adds a real adblocker. It uses only Chrome's own official settings, so your Google sync, Netflix and all your extensions keep working. 24 switches, and every one can be switched back.</p>
+<a class="btn-dl" href="/download/">Download for Windows</a>
+<p class="meta">Free and open source. Version 0.1.0, updated 12 December 2026. For Google Chrome on Windows 10 and 11.</p>
+</div>
+<div class="app" aria-label="Preview of the Floppa Chrome app">
+<div class="app-bar"><img src="/icon.png" alt="" width="18" height="18">Floppa Chrome</div>
+<ul class="app-rows" id="rows"><li><span class="switch"></span><span class="row-name">Usage and crash reports off<span class="row-state">Can be switched on</span></span></li><li><span class="switch"></span><span class="row-name">Visited-page data off<span class="row-state">Can be switched on</span></span></li><li><span class="switch"></span><span class="row-name">No AI training on your data<span class="row-state">Can be switched on</span></span></li><li><span class="switch"></span><span class="row-name">Feature tests: security fixes only<span class="row-state">Can be switched on</span></span></li><li><span class="switch"></span><span class="row-name">uBlock Origin Lite adblocker<span class="row-state">Can be switched on</span></span></li><li><span class="switch"></span><span class="row-name">Chrome fully closes<span class="row-state">Can be switched on</span></span></li><li><span class="switch"></span><span class="row-name">Promotions and shopping off<span class="row-state">Can be switched on</span></span></li><li><span class="switch"></span><span class="row-name">Surveys and feedback off<span class="row-state">Can be switched on</span></span></li></ul>
+<div class="app-foot"><div class="bar"><i id="bar"></i></div><div class="bar-label" id="bar-label">0 of 8 recommended boosts on</div></div>
+</div>
+</div>
+<div class="wrap"><div class="facts">
+<a class="fact" href="/features/"><b>Every switch reversible</b><span>24 switches, 14 recommended with one click. The old value is saved first, and "Undo all" puts Chrome back exactly how it was.</span></a>
+<a class="fact" href="/safety/"><b>Nothing you use breaks</b><span>Google sync, sign-in, Netflix and Spotify, Safe Browsing and your extensions are never touched.</span></a>
+<a class="fact" href="/patch-notes/"><b>Updates itself</b><span>It checks for a new version every time it starts, installs it and restarts (you can switch that off). 1 version so far.</span></a>
+</div></div>
+<div class="wrap"><div class="support">
+<p><b>Free, no ads, no account.</b> Made by KianFloppa. Support on Patreon means more time for Floppa Chrome and my other game projects and content.</p>
+<a class="btn-line" href="https://patreon.com/kianfloppa" rel="noopener">Support on Patreon</a>
+</div></div>
 </main>
-<footer><div class="wrap">KianFloppa &middot; <a href="https://github.com/KianFloppa/floppa-chrome">Source code</a> &middot; Not affiliated with Google. Chrome is a trademark of Google LLC.</div></footer>
+<footer class="foot"><div class="wrap">
+<nav class="f-links" aria-label="Legal and more"><a href="https://mein.online-impressum.de/kianfloppa/" rel="noopener">Legal imprint</a><a href="/privacy/">Privacy policy</a><a href="/legal/">Terms and license</a><a href="/contact/">Contact</a><a href="https://github.com/KianFloppa/floppa-boost" rel="noopener">Source code</a><a href="https://patreon.com/kianfloppa" rel="noopener">Patreon</a></nav>
+<p class="f-sites"><span>My sites:</span><a href="https://kianfloppa.pages.dev" rel="noopener">KianFloppa</a><a href="https://floppaland.com" rel="noopener">Floppaland</a><a href="https://floppamining.com" rel="noopener">Floppa Mining</a><a href="https://floppaboost.pages.dev" rel="noopener">Floppa Boost</a><a href="/">Floppa Chrome</a></p>
+<p>The only official download address is floppachrome.pages.dev. A copy of Floppa Chrome from anywhere else is not from me.</p>
+<p>&copy; 2026 KianFloppa. Not affiliated with Google. Google Chrome is a trademark of Google LLC, Windows a trademark of Microsoft.</p>
+</div></footer>
 </body>
 </html>

@@ -23,4 +23,6 @@ log.insert(0, {"version": v, "date": date, "notes": notes})
 json.dump(log, open(path, "w"), indent=1, ensure_ascii=False)
 PY
 python3 tools/build_site.py
+python3 tools/seo_check.py updates
+python3 tools/csp_check.py --lint updates
 echo "released $VER  sha256 $SHA"

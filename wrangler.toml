@@ -3,3 +3,10 @@
 name = "floppachrome"
 pages_build_output_dir = "updates"
 compatibility_date = "2026-12-12"
+
+# Live visitor counter and download counter: the counter worker of the KianFloppa sites,
+# with Floppa Chrome's own separate stats ("floppachrome").
+[[durable_objects.bindings]]
+name = "PRESENCE"
+class_name = "Presence"
+script_name = "kianfloppa-live"

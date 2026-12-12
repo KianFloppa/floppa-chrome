@@ -23,6 +23,8 @@ pub struct App {
     changed: bool,
     ubol: bool,
     chrome_found: bool,
+    /// values Floppa Boost also switched
+    fb: Vec<String>,
     upd: Arc<Mutex<update::State>>,
     upd_ready_at: Option<Instant>,
 }
@@ -49,6 +51,7 @@ impl App {
             changed: false,
             ubol: false,
             chrome_found: chrome::chrome_exe().is_some(),
+            fb: Vec::new(),
             upd,
             upd_ready_at: None,
         };
@@ -62,6 +65,7 @@ impl App {
     fn refresh(&mut self) {
         self.state = self.list.iter().map(chrome::status).collect();
         self.ubol = chrome::ubol_installed();
+        self.fb = chrome::floppa_boost_values();
     }
 
     fn check_update(&self, ctx: &egui::Context) {
@@ -255,6 +259,9 @@ impl App {
                 if st == Status::Mixed {
                     badge(ui, "Set differently by another program", AMBER);
                 }
+                if chrome::shared_with_floppa_boost(b, &self.fb) {
+                    badge(ui, "Also switched in Floppa Boost", BLUE);
+                }
                 if b.id == "adblock" && self.ubol {
                     badge(ui, "Installed in Chrome", ACCENT);
                 }
@@ -309,9 +316,12 @@ impl eframe::App for App {
             egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
                 self.header(ui, &ctx);
                 self.update_bar(ui, &ctx);
-                for cat in [Cat::Privacy, Cat::Speed, Cat::Clean] {
+                for cat in [Cat::Privacy, Cat::Speed, Cat::Gaming, Cat::Clean] {
                     ui.add_space(10.0);
                     ui.label(RichText::new(cat.name()).size(17.0).strong().color(ACCENT));
+                if cat == Cat::Gaming {
+                    ui.label(RichText::new("For when Chrome stays open in the background while you play THE FINALS or other games.").color(GREY).small());
+                }
                     for i in 0..self.list.len() {
                         if self.list[i].cat == cat {
                             self.row(ui, i);

@@ -1,13 +1,13 @@
 # Floppa Chrome
 
-> Floppa Chrome is a free, open-source (MIT) Windows app by KianFloppa that makes Google Chrome more private and faster using only Chrome's official enterprise policies. It has 24 switches (14 recommended, 10 optional), each showing whether Chrome already had the setting, saving the old value and putting it back when switched off; "Undo all" restores everything. It never touches Google sync, sign-in, Widevine (Netflix), Safe Browsing or extension rules. Newest version: 0.1.0 (12 December 2026). It updates itself when it starts. Not affiliated with Google.
+> Floppa Chrome is a free, open-source (MIT) Windows app by KianFloppa that makes Google Chrome more private and faster using only Chrome's official enterprise policies. It has 32 switches (18 recommended, 14 optional), each showing whether Chrome already had the setting, saving the old value and putting it back when switched off; "Undo all" restores everything. It never touches Google sync, sign-in, Widevine (Netflix), Safe Browsing or extension rules. Newest version: 0.2.0 (12 December 2026). It updates itself when it starts. Not affiliated with Google.
 
-Areas: privacy and Google data collection (14), speed (5), clutter (5).
+Areas: privacy and Google data collection (14), speed (2), Chrome in the background while gaming (11), clutter (5).
 
 ## Pages
 - [Home](https://floppachrome.pages.dev/): what Floppa Chrome does
 - [Download](https://floppachrome.pages.dev/download/): the download, SHA-256, and what to do about virus warnings and the admin prompt
-- [Features](https://floppachrome.pages.dev/features/): all 24 switches with the Chrome policy behind each
+- [Features](https://floppachrome.pages.dev/features/): all 32 switches with the Chrome policy behind each
 - [Safety](https://floppachrome.pages.dev/safety/): backups, Undo all, what it never touches
 - [Patch notes](https://floppachrome.pages.dev/patch-notes/): every version in plain language
 - [Live stats](https://floppachrome.pages.dev/stats/): visitors, downloads and app updates (totals only)

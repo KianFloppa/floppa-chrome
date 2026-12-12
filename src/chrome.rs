@@ -117,7 +117,8 @@ pub fn undo_all(backup: &mut Backup) -> Vec<String> {
 /// Deletes our keys when nothing is left in them, so Chrome stops saying it is "managed"
 /// once no policy is set. Keys with anything in them (from other tools) are left alone.
 fn cleanup_empty_keys() {
-    for path in [boosts::UBOL_KEY, boosts::POLICY_KEY] {
+    let ifeo_exe = boosts::IFEO_CHROME.trim_end_matches(r"\PerfOptions");
+    for path in [boosts::UBOL_KEY, boosts::POLICY_KEY, boosts::IFEO_CHROME, ifeo_exe] {
         if reg::key_exists(Root::HKLM, path) && reg::values(Root::HKLM, path).is_empty() && reg::subkeys(Root::HKLM, path).is_empty() {
             let w: Vec<u16> = path.encode_utf16().chain(std::iter::once(0)).collect();
             unsafe {
@@ -130,6 +131,30 @@ fn cleanup_empty_keys() {
             }
         }
     }
+}
+
+/// Registry values that Floppa Boost has switched (it has its own Chrome boosts too).
+/// Its backup keys look like "boost_id|HKLM|path|name".
+pub fn floppa_boost_values() -> Vec<String> {
+    let Ok(ad) = std::env::var("APPDATA") else { return vec![] };
+    let p = PathBuf::from(ad).join("FloppaBoost").join("backup.json");
+    let Some(v) = std::fs::read(&p).ok().and_then(|b| serde_json::from_slice::<serde_json::Value>(&b).ok()) else { return vec![] };
+    v.get("reg")
+        .and_then(|r| r.as_object())
+        .map(|m| {
+            m.keys()
+                .filter_map(|k| {
+                    let parts: Vec<&str> = k.splitn(4, '|').collect();
+                    (parts.len() == 4 && parts[1] == "HKLM").then(|| format!("{}|{}", parts[2], parts[3]).to_lowercase())
+                })
+                .collect()
+        })
+        .unwrap_or_default()
+}
+
+/// true if Floppa Boost also switches one of this boost's values
+pub fn shared_with_floppa_boost(b: &Boost, fb: &[String]) -> bool {
+    b.writes.iter().any(|w| fb.iter().any(|x| *x == format!("{}|{}", w.key, w.name).to_lowercase()))
 }
 
 /// How many Chrome policies are set right now (by anyone).

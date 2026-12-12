@@ -8,11 +8,14 @@ pub const POLICY_KEY: &str = r"SOFTWARE\Policies\Google\Chrome";
 pub const UBOL_ID: &str = "ddkjiahejlhfcafbddmgiahcphecmpfh";
 pub const UBOL_KEY: &str = r"SOFTWARE\WOW6432Node\Google\Chrome\Extensions\ddkjiahejlhfcafbddmgiahcphecmpfh";
 pub const UBOL_UPDATE_URL: &str = "https://clients2.google.com/service/update2/crx";
+/// Windows starts every chrome.exe process with these priorities (Image File Execution Options).
+pub const IFEO_CHROME: &str = r"SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\chrome.exe\PerfOptions";
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Cat {
     Privacy,
     Speed,
+    Gaming,
     Clean,
 }
 
@@ -21,6 +24,7 @@ impl Cat {
         match self {
             Cat::Privacy => "Privacy",
             Cat::Speed => "Speed",
+            Cat::Gaming => "While gaming",
             Cat::Clean => "Less clutter",
         }
     }
@@ -203,7 +207,7 @@ pub static ALL: &[Boost] = &[
             id: "background_mode",
             name: "Chrome fully closes",
             desc: "Chrome stops running in the background after you close it, so games get that RAM and CPU.",
-            cat: Cat::Speed,
+            cat: Cat::Gaming,
             recommended: true,
             warning: None,
             writes: &[pol("BackgroundModeEnabled", Dword(0))],
@@ -219,21 +223,98 @@ pub static ALL: &[Boost] = &[
         },
         Boost {
             id: "memory_saver",
-            name: "Memory Saver on",
-            desc: "Tabs you haven't used for a while go to sleep and free their memory.",
-            cat: Cat::Speed,
+            name: "Memory Saver on, maximum savings",
+            desc: "Tabs you haven't used for a while go to sleep sooner and free their memory and CPU, so the game has more room.",
+            cat: Cat::Gaming,
             recommended: false,
-            warning: Some("Sleeping tabs reload when you open them again."),
-            writes: &[pol("HighEfficiencyModeEnabled", Dword(1))],
+            warning: Some("Sleeping tabs reload when you open them again. Tabs playing audio or video never sleep."),
+            writes: &[pol("HighEfficiencyModeEnabled", Dword(1)), pol("MemorySaverModeSavings", Dword(2))],
         },
         Boost {
             id: "local_ai_model",
             name: "Remove the local AI model",
-            desc: "Deletes Chrome's downloaded on-device AI model (several GB) and stops it from downloading in the background.",
-            cat: Cat::Speed,
+            desc: "Deletes Chrome's downloaded on-device AI model (several GB) and stops it from downloading and running on your graphics card in the background.",
+            cat: Cat::Gaming,
             recommended: false,
             warning: Some("Chrome features that run AI on your PC stop working."),
             writes: &[pol("GenAILocalFoundationalModelSettings", Dword(1))],
+        },
+        // ---------------- While gaming ----------------
+        Boost {
+            id: "tab_freezing",
+            name: "Background tabs freeze",
+            desc: "Tabs you aren't looking at get paused after a while: their scripts and timers stop, so they use no CPU while you play. They stay loaded and continue instantly when you click them. Tabs playing audio or video, or in a call, keep running. Needs Chrome 155 or newer.",
+            cat: Cat::Gaming,
+            recommended: true,
+            warning: None,
+            writes: &[pol("BackgroundTabFreezingEnabled", Dword(1))],
+        },
+        Boost {
+            id: "timer_throttle",
+            name: "Background tab timers slowed down",
+            desc: "Locks on Chrome's strongest timer saving: tabs that have been in the background for 5 minutes wake up at most once a minute instead of constantly. Chrome normally decides this itself, and some settings or sites can switch it off. Applies to tabs opened after Chrome restarts.",
+            cat: Cat::Gaming,
+            recommended: true,
+            warning: None,
+            writes: &[pol("IntensiveWakeUpThrottlingEnabled", Dword(1))],
+        },
+        Boost {
+            id: "chrome_yields",
+            name: "Chrome gives way to your game",
+            desc: "Windows starts Chrome with below-normal CPU priority and low disk priority, so when THE FINALS and Chrome want the CPU at the same time, the game goes first. Chrome's sound keeps its own higher priority, so a stream or music in the background doesn't crackle. When nothing else is running, Chrome is just as fast. Applies after Chrome restarts.",
+            cat: Cat::Gaming,
+            recommended: false,
+            warning: Some("While the game uses every CPU core, a video playing in Chrome can drop some frames."),
+            writes: &[
+                Write { key: IFEO_CHROME, name: "CpuPriorityClass", val: Dword(5) },
+                Write { key: IFEO_CHROME, name: "IoPriority", val: Dword(1) },
+                pol("AudioProcessHighPriorityEnabled", Dword(1)),
+            ],
+        },
+        Boost {
+            id: "memory_cap",
+            name: "Chrome RAM limit: 4 GB",
+            desc: "Once Chrome uses more than 4 GB of RAM, it puts the tabs you haven't used to sleep, so Chrome can't eat the memory THE FINALS needs.",
+            cat: Cat::Gaming,
+            recommended: false,
+            warning: Some("With many heavy tabs open, more of them reload when you switch back to them."),
+            writes: &[pol("TotalMemoryLimitMb", Dword(4096))],
+        },
+        Boost {
+            id: "dns_checks",
+            name: "No network checks on start",
+            desc: "Chrome stops sending made-up DNS lookups and test requests on every start and every network change (they check whether your internet provider redirects unknown addresses).",
+            cat: Cat::Gaming,
+            recommended: true,
+            warning: None,
+            writes: &[pol("DNSInterceptionChecksEnabled", Dword(0))],
+        },
+        Boost {
+            id: "network_time",
+            name: "No time checks with Google",
+            desc: "Chrome stops asking a Google server for the exact time now and then. Windows already keeps your clock right.",
+            cat: Cat::Gaming,
+            recommended: true,
+            warning: None,
+            writes: &[pol("BrowserNetworkTimeQueriesEnabled", Dword(0))],
+        },
+        Boost {
+            id: "cast_off",
+            name: "Google Cast off",
+            desc: "Chrome stops searching your home network for TVs and speakers to cast to.",
+            cat: Cat::Gaming,
+            recommended: false,
+            warning: Some("You can't cast tabs or videos from Chrome to a TV or Chromecast anymore."),
+            writes: &[pol("EnableMediaRouter", Dword(0))],
+        },
+        Boost {
+            id: "autoplay_off",
+            name: "No video autoplay",
+            desc: "Videos and sounds on websites don't start by themselves, so a forgotten tab can't suddenly start playing while you're in a match.",
+            cat: Cat::Gaming,
+            recommended: false,
+            warning: Some("You click play yourself on YouTube, Twitch and other sites. Applies to tabs opened after the change."),
+            writes: &[pol("AutoplayAllowed", Dword(0))],
         },
         // ---------------- Less clutter ----------------
         Boost {

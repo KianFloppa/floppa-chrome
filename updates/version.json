@@ -1,7 +1,7 @@
 {
-  "version": "0.1.0",
-  "sha256": "ec942ed8f992d6c7e255af3293a234ff9580e87aaf27739c099489882347b085",
+  "version": "0.2.0",
+  "sha256": "0c5b30fd97a00cadf572b117680b7c3ae9024e70a93fe29549598dd8db41a8c2",
   "file": "FloppaChrome.exe",
-  "notes": "First version: 24 switches that make Google Chrome more private and faster using Chrome's own settings. Google sync, Netflix and extensions keep working, and Undo all puts everything back.",
+  "notes": "New: While gaming group for when Chrome stays open while you play. Background tabs freeze and wake up less, no network or time checks in the background, and optional: Chrome gives way to your game (lower CPU and disk priority, sound stays smooth), a 4 GB RAM limit for Chrome, Memory Saver at maximum, Google Cast off and no video autoplay. Switches that Floppa Boost also changes are now marked.",
   "date": "2026-12-12"
 }

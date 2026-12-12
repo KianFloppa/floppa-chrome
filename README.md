@@ -10,14 +10,17 @@ Every switch can be flipped back, and **Undo all** puts Chrome back exactly how 
 
 ## What it changes
 
-24 switches in three groups. The full list with the exact Chrome policy behind each one is in
+32 switches in four groups. The full list with the exact Chrome policy behind each one is in
 [research/chrome-policies.md](research/chrome-policies.md).
 
 - **Privacy:** usage and crash reports, visited-page data, connection reports, call log uploads, surveys,
   cloud spell check, Google error-page suggestions, AI training on your data, Chrome feature tests.
   Optional: third-party cookies, local IP in browser calls, search suggestions, page preloading, payment-method checks.
-- **Speed:** uBlock Origin Lite adblocker, Chrome fully closing instead of running in the background,
-  graphics acceleration always on. Optional: Memory Saver, removing the local AI model.
+- **Speed:** uBlock Origin Lite adblocker, graphics acceleration always on.
+- **While gaming** (Chrome open in the background while you play): Chrome fully closes, background tabs freeze,
+  background tab timers slowed, no network or time checks. Optional: Chrome gives way to your game (below-normal
+  CPU and low disk priority, audio kept smooth), 4 GB RAM limit, Memory Saver at maximum, removing the local AI model,
+  Google Cast off, no autoplay.
 - **Less clutter:** promotions and shopping, New Tab cards. Optional: Gemini in Chrome, AI Mode button, Labs icon.
 
 The app shows which settings Chrome already had before Floppa Chrome ("Set before Floppa Chrome") and which

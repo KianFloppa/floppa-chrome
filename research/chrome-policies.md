@@ -60,6 +60,39 @@ Optional (off by default, each has a warning in the app):
 | Memory Saver on | `HighEfficiencyModeEnabled` | 1 | inactive tabs sleep and reload when opened |
 | Browser labs icon off | `BrowserLabsEnabled` | 0 | cosmetic |
 
+## While gaming (added 2026-12-12, v0.2.0)
+
+Goal: Chrome open in the background uses as little CPU, RAM, disk and network as possible while THE FINALS runs.
+Checked against the same Chromium source (descriptions quoted from the policy definitions).
+
+| Boost | Setting | Value | Notes |
+|---|---|---|---|
+| Background tabs freeze (recommended) | `BackgroundTabFreezingEnabled` | 1 | chrome 155+. Pauses JS and timers of inactive background tabs; tabs with audio, video, capture or WebRTC are not frozen |
+| Background tab timers slowed (recommended) | `IntensiveWakeUpThrottlingEnabled` | 1 | chrome 85+. Background tabs older than 5 min wake at most once a minute. Unset = Chrome's own logic, users and sites can turn it off. Applies per renderer process, so after a Chrome restart |
+| No network checks on start (recommended) | `DNSInterceptionChecksEnabled` | 0 | the checks cause DNS and HTTP traffic on start-up and every DNS config change |
+| No time checks with Google (recommended) | `BrowserNetworkTimeQueriesEnabled` | 0 | occasional queries to a Google time server |
+| Chrome gives way to your game (optional) | IFEO `chrome.exe\PerfOptions` `CpuPriorityClass` 5, `IoPriority` 1, plus policy `AudioProcessHighPriorityEnabled` 1 | | Windows starts chrome.exe below normal CPU and low I/O priority (same mechanism Floppa Boost uses for updaters). The audio policy (chrome.win 90+) puts Chrome's audio process above normal so background audio doesn't crackle. Google says that policy will be removed in the future: the boost still works without it, only the audio part goes away. Trade-off: video in Chrome can drop frames while the game saturates every core |
+| Chrome RAM limit 4 GB (optional) | `TotalMemoryLimitMb` | 4096 | chrome.win 79+. Tabs get discarded once Chrome uses more; not a hard cap |
+| Memory Saver, maximum (optional) | `HighEfficiencyModeEnabled` 1 + `MemorySaverModeSavings` 2 | | 2 = tabs become inactive after a shorter time |
+| Google Cast off (optional) | `EnableMediaRouter` | 0 | stops Cast device discovery on the home network |
+| No video autoplay (optional) | `AutoplayAllowed` | 0 | applies to newly opened tabs |
+
+Checked and not used for this round:
+
+| Setting | Reason |
+|---|---|
+| `ForceForegroundPriorityForAllTabs` | default is already off (background tabs deprioritized); setting it adds nothing |
+| `BatterySaverModeAvailability` | only acts on battery power, desktops have none |
+| `ProcessIsolationEnabled`, `RendererAppContainerEnabled`, `RestrictCoreSharingOnRenderer`, `SitePerProcess` | security features, never weakened |
+| `WebAudioOutputBufferingEnabled` | trades audio latency for fewer glitches; no effect on the game |
+
+## Overlap with Floppa Boost
+
+Floppa Boost has two Chrome boosts of its own: "Chrome doesn't keep running after you close it" (`BackgroundModeEnabled`)
+and "Browsers don't download a local AI model" (`GenAILocalFoundationalModelSettings`). Both apps read the live registry,
+so they always show the true state. Floppa Chrome reads Floppa Boost's backup (`%APPDATA%\FloppaBoost\backup.json`)
+and marks those switches "Also switched in Floppa Boost".
+
 ## Checked and not used
 
 | Policy | Reason |

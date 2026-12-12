@@ -56,7 +56,11 @@ def boosts():
     pat = (r'Boost \{\s*id: "([^"]+)",\s*name: "((?:[^"\\]|\\.)*)",\s*desc: "((?:[^"\\]|\\.)*)",\s*cat: Cat::(\w+),\s*'
            r'recommended: (true|false),\s*warning: (None|Some\("((?:[^"\\]|\\.)*)"\)),\s*writes: &\[(.*?)\],\s*\}')
     for m in re.finditer(pat, src, re.S):
-        pols = re.findall(r'pol\("([^"]+)"', m.group(8)) or ["uBlock Origin Lite install entry (not a policy)"]
+        w = m.group(8)
+        pols = re.findall(r'pol\("([^"]+)"', w)
+        pols += [f"Windows: chrome.exe {n}" for n in re.findall(r'key: IFEO_CHROME, name: "([^"]+)"', w)]
+        if "UBOL_KEY" in w:
+            pols.append("uBlock Origin Lite install entry (not a policy)")
         out.append({"id": m.group(1), "name": rust_str(m.group(2)), "desc": rust_str(m.group(3)), "cat": m.group(4),
                     "rec": m.group(5) == "true", "warn": rust_str(m.group(7) or ""), "policies": pols})
     assert out, "no boosts parsed from src/boosts.rs"
@@ -261,14 +265,15 @@ def download():
          main, crumb="Download")
 
 
-CAT_ORDER = ["Privacy", "Speed", "Clean"]
-CAT_TITLE = {"Privacy": "Privacy", "Speed": "Speed", "Clean": "Less clutter"}
+CAT_ORDER = ["Privacy", "Speed", "Gaming", "Clean"]
+CAT_TITLE = {"Privacy": "Privacy", "Speed": "Speed", "Gaming": "While gaming", "Clean": "Less clutter"}
 CAT_TEXT = {
     "Privacy": "What Chrome sends to Google in the background: usage and crash reports, the pages you visit, call logs, surveys, cloud spell check, AI training on your data and feature tests.",
-    "Speed": "A real adblocker, Chrome closing fully instead of running in the background, and graphics acceleration always on.",
+    "Speed": "A real adblocker and graphics acceleration always on.",
+    "Gaming": "For when Chrome stays open while you play: background tabs freeze and wake up less, Chrome gives way to your game for CPU and disk, a RAM limit, and no background network checks.",
     "Clean": "Promotions, shopping pop-ups, New Tab cards and AI buttons you never asked for.",
 }
-CAT_TEXT_SHORT = {"Privacy": "privacy and Google data collection", "Speed": "speed", "Clean": "clutter"}
+CAT_TEXT_SHORT = {"Privacy": "privacy and Google data collection", "Speed": "speed", "Gaming": "Chrome in the background while gaming", "Clean": "clutter"}
 
 
 def features():

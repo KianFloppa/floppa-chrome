@@ -100,7 +100,7 @@ def header(path):
 
 FOOTER = f"""<footer class="foot"><div class="wrap">
 <nav class="f-links" aria-label="Legal and more"><a href="{IMPRINT}" rel="noopener">Legal imprint</a><a href="/privacy/">Privacy policy</a><a href="/legal/">Terms and license</a><a href="/contact/">Contact</a><a href="{GITHUB}" rel="noopener">Source code</a><a href="{PATREON}" rel="noopener">Patreon</a></nav>
-<p class="f-sites"><span>My sites:</span><a href="https://kianfloppa.pages.dev" rel="noopener">KianFloppa</a><a href="https://floppaland.com" rel="noopener">Floppaland</a><a href="https://floppamining.com" rel="noopener">Floppa Mining</a><a href="https://floppaboost.pages.dev" rel="noopener">Floppa Boost</a><a href="/">Floppa Chrome</a></p>
+<p class="f-sites"><span>My sites:</span><a href="https://kianfloppa.pages.dev" rel="noopener">KianFloppa</a><a href="https://floppaland.com" rel="noopener">Floppaland</a><a href="https://floppamining.com" rel="noopener">Floppa Mining</a><a href="https://floppaboost.pages.dev" rel="noopener">Floppa Boost</a><a href="/">Floppa Chrome</a><a href="https://floppabrowser.pages.dev" rel="noopener">Floppa Browser</a></p>
 <p>The only official download address is floppachrome.pages.dev. A copy of Floppa Chrome from anywhere else is not from me.</p>
 <p>&copy; 2026 KianFloppa. Not affiliated with Google. Google Chrome is a trademark of Google LLC, Windows a trademark of Microsoft.</p>
 </div></footer>"""
@@ -201,6 +201,10 @@ def home():
 <a class="fact" href="/features/"><b>Every switch reversible</b><span>{N} switches, {N_REC} recommended with one click. The old value is saved first, and "Undo all" puts Chrome back exactly how it was.</span></a>
 <a class="fact" href="/safety/"><b>Nothing you use breaks</b><span>Google sync, sign-in, Netflix and Spotify, Safe Browsing and your extensions are never touched.</span></a>
 <a class="fact" href="/patch-notes/"><b>Updates itself</b><span>It checks for a new version when it starts and every 30 minutes, installs it and restarts (you can switch that off). {len(LOG)} {"version" if len(LOG) == 1 else "versions"} so far.</span></a>
+</div></div>
+<div class="wrap"><div class="support">
+<p><b>Want a browser with Google taken out of the code itself?</b> Floppa Browser is a separate Chromium browser built on ungoogled-chromium. Keep Chrome with Floppa Chrome for Google sync and Netflix, and use Floppa Browser for everything else.</p>
+<a class="btn-line" href="https://floppabrowser.pages.dev" rel="noopener">Floppa Browser</a>
 </div></div>
 <div class="wrap"><div class="support">
 <p><b>Free, no ads, no account.</b> Made by KianFloppa. Support on Patreon means more time for Floppa Chrome and my other game projects and content.</p>

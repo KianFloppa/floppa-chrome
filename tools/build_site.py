@@ -26,7 +26,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "updates"
 SRC = ROOT / "tools" / "site"
 HOST = "https://floppachrome.pages.dev"
-GITHUB = "https://github.com/KianFloppa/floppa-boost"
+GITHUB = "https://github.com/KianFloppa/floppa-chrome"
 PATREON = "https://patreon.com/kianfloppa"
 IMPRINT = "https://mein.online-impressum.de/kianfloppa/"
 CONTACT = "https://floppaland.com/contact/"
@@ -504,6 +504,7 @@ def sitemap_and_more():
           'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + "\n".join(urls) + "\n</urlset>\n")
     write("robots.txt", f"User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: {HOST}/sitemap.xml\n")
     write(f"{INDEXNOW_KEY}.txt", INDEXNOW_KEY)
+    write("googlee3e2342532254b80.html", "google-site-verification: googlee3e2342532254b80.html")  # Search Console ownership: never remove
     write(".well-known/security.txt", f"# Security contact for floppachrome.pages.dev (RFC 9116). Please report problems privately first.\n"
           f"Contact: {CONTACT}\nExpires: 2027-11-14T00:00:00.000Z\nPreferred-Languages: en, de\n"
           f"Canonical: {HOST}/.well-known/security.txt\n")

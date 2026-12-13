@@ -14,6 +14,6 @@ Areas: privacy and Google data collection (14), speed (2), Chrome in the backgro
 - [Privacy policy](https://floppachrome.pages.dev/privacy/), [Terms and license](https://floppachrome.pages.dev/legal/), [Contact](https://floppachrome.pages.dev/contact/)
 
 ## Elsewhere
-- Source code and research notes: https://github.com/KianFloppa/floppa-boost
+- Source code and research notes: https://github.com/KianFloppa/floppa-chrome
 - Official download address: https://floppachrome.pages.dev/download/ (anything else is not official)
 - All KianFloppa sites: https://kianfloppa.pages.dev/

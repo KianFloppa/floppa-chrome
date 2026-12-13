@@ -263,6 +263,7 @@ def download():
 <p>The app's own updater checks the same value before it installs an update.</p>
 </details>
 <p class="small">Everything the app changes is on the <a href="/features/">features page</a>. Every version is in the <a href="/patch-notes/">patch notes</a>.</p>
+<p class="small">Floppa Chrome is free. If it helps you, you can <a href="{PATREON}" rel="noopener">support it on Patreon</a>.</p>
 </div>"""
     page("/download/", "Download – Floppa Chrome",
          f"Download Floppa Chrome {VER} for Windows, free and open source, and what to click when your browser, SmartScreen or antivirus warns you.",

@@ -58,3 +58,9 @@ Floppa Browser is planned as phase 2, see [docs/ROADMAP.md](docs/ROADMAP.md).
 | `updates/` | the website and update files, served by Cloudflare Pages |
 
 Building and releasing: [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
+
+## Support
+
+Floppa Chrome is free and open source, with no ads and no account. If it helps you, you can support the work on [Patreon](https://patreon.com/kianfloppa).
+
+More free tools: [Floppa Boost](https://floppaboost.pages.dev) (Windows 11 tuning for THE FINALS), [Floppa Crosshair](https://floppacrosshair.pages.dev) (crosshair overlay), [Floppa StreamChat](https://floppastreamchat.pages.dev) (Twitch, YouTube, Kick and TikTok chat in one window).

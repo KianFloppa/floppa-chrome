@@ -186,10 +186,12 @@ def home():
     rows = "".join(f'<li><span class="switch"></span><span class="row-name">{e(r)}<span class="row-state">Can be switched on</span></span></li>' for r in MOCK_ROWS)
     main = f"""<div class="wrap hero">
 <div class="hero-text">
+<p class="kind">Settings app for Google Chrome</p>
 <h1>Google Chrome, without the tracking.</h1>
 <p class="lede">Floppa Chrome switches off Google's usage reports, AI training on your data, feature tests, promotions and background running, and adds a real adblocker. It uses only Chrome's own official settings, so your Google sync, Netflix and all your extensions keep working. {N} switches, and every one can be switched back.</p>
-<a class="btn-dl" href="/download/">Download for Windows</a>
-<p class="meta">Free and open source. Version {VER}, updated {UPDATED}. For Google Chrome on Windows 10 and 11.</p>
+<div class="hero-cta"><a class="btn-dl" href="/download/">Download for Windows</a> <a class="btn-src" href="{GITHUB}" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Source code</a></div>
+<div class="open"><span>Open source, MIT license</span><span>No account, no ads</span><span>Every change reversible</span></div>
+<p class="meta">Version {VER}, updated {UPDATED}. A small settings app for the Google Chrome you already have, on Windows 10 and 11. Not a new browser.</p>
 </div>
 <div class="app" aria-label="Preview of the Floppa Chrome app">
 <div class="app-bar"><img src="/icon.png" alt="" width="18" height="18">Floppa Chrome</div>
@@ -197,14 +199,16 @@ def home():
 <div class="app-foot"><div class="bar"><i id="bar"></i></div><div class="bar-label" id="bar-label">0 of 8 recommended boosts on</div></div>
 </div>
 </div>
+<div class="wrap"><div class="which">
+<h2>Which one do you need?</h2>
+<div class="which-grid">
+<div class="which-card here"><p class="which-tag">This site</p><b>Floppa Chrome</b><span class="which-what">A small app that changes settings in your Google Chrome</span><p>You keep using Google Chrome. Floppa Chrome only switches off tracking, AI training, promotions and background running, and adds an adblocker. Google sync, sign-in and Netflix keep working. Nothing new to get used to.</p><a class="btn-dl" href="/download/">Download Floppa Chrome</a></div>
+<div class="which-card"><p class="which-tag">Separate app</p><b>Floppa Browser</b><span class="which-what">A complete web browser of its own</span><p>It replaces Chrome instead of changing it: built on ungoogled-chromium, with Google taken out of the code itself. No Google sign-in or sync, so pick it if you want to leave Google behind.</p><a class="btn-line" href="https://floppabrowser.pages.dev" rel="noopener">Floppa Browser</a></div>
+</div></div></div>
 <div class="wrap"><div class="facts">
 <a class="fact" href="/features/"><b>Every switch reversible</b><span>{N} switches, {N_REC} recommended with one click. The old value is saved first, and "Undo all" puts Chrome back exactly how it was.</span></a>
 <a class="fact" href="/safety/"><b>Nothing you use breaks</b><span>Google sync, sign-in, Netflix and Spotify, Safe Browsing and your extensions are never touched.</span></a>
 <a class="fact" href="/patch-notes/"><b>Updates itself</b><span>It checks for a new version when it starts and every 30 minutes, installs it and restarts (you can switch that off). {len(LOG)} {"version" if len(LOG) == 1 else "versions"} so far.</span></a>
-</div></div>
-<div class="wrap"><div class="support">
-<p><b>Want a browser with Google taken out of the code itself?</b> Floppa Browser is a separate Chromium browser built on ungoogled-chromium. Keep Chrome with Floppa Chrome for Google sync and Netflix, and use Floppa Browser for everything else.</p>
-<a class="btn-line" href="https://floppabrowser.pages.dev" rel="noopener">Floppa Browser</a>
 </div></div>
 <div class="wrap"><div class="support">
 <p><b>Free, no ads, no account.</b> Made by KianFloppa. Support on Patreon means more time for Floppa Chrome and my other game projects and content.</p>

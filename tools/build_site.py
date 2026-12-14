@@ -99,11 +99,9 @@ def header(path):
 
 
 FOOTER = f"""<footer class="foot"><div class="wrap">
-<nav class="f-links" aria-label="Legal and more"><a href="{IMPRINT}" rel="noopener">Legal imprint</a><a href="/privacy/">Privacy policy</a><a href="/legal/">Terms and license</a><a href="/contact/">Contact</a><a href="{GITHUB}" rel="noopener">Source code</a><a href="{PATREON}" rel="noopener">Patreon</a></nav>
-<p class="f-sites"><span>My sites:</span><a href="https://kianfloppa.pages.dev" rel="noopener">KianFloppa</a><a href="https://floppaland.com" rel="noopener">Floppaland</a><a href="https://floppamining.com" rel="noopener">Floppa Mining</a><a href="https://floppaboost.pages.dev" rel="noopener">Floppa Boost</a><a href="/">Floppa Chrome</a><a href="https://floppabrowser.pages.dev" rel="noopener">Floppa Browser</a></p>
-<p>The only official download address is floppachrome.pages.dev. A copy of Floppa Chrome from anywhere else is not from me.</p>
-<p>&copy; 2026 KianFloppa. Not affiliated with Google. Google Chrome is a trademark of Google LLC, Windows a trademark of Microsoft.</p>
-</div></footer>"""
+<div id="kf-footer" data-by="Made by" data-links="Legal imprint|{IMPRINT};Privacy|/privacy/;Terms|/legal/;Source code|{GITHUB}" data-note="Only official download: floppachrome.pages.dev. Not affiliated with Google."></div>
+</div></footer>
+<script src="/assets/kf-footer.js?v={asset_v('kf-footer.js')}" defer></script>"""   # 2026-12-14 (Kian): the short shared footer; the other sites are one click away through @KianFloppa
 
 
 def breadcrumbs(path, name):
@@ -149,6 +147,7 @@ def page(path, title, desc, main, crumb=None, ld=None, scripts=(), noindex=False
 <link rel="preload" href="/fonts/chakra-petch-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v={asset_v('site.css')}">
+<link rel="stylesheet" href="/assets/kf-footer.css?v={asset_v('kf-footer.css')}">
 {extra_head}{ld_html}<script src="/assets/live.js?v={asset_v('live.js')}" defer></script>
 {js}</head>
 <body>

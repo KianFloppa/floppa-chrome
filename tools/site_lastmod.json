@@ -1,38 +1,38 @@
 {
  "/": {
-  "hash": "1e6ada02ebc32b1e9efe4d1112069ca188a20de06b2a596a35b191febd095388",
+  "hash": "51af7101ac7bd28c613bbacc7106506b0609b23aee61b3a19d83b643c149ff22",
   "lastmod": "2026-12-14"
  },
  "/contact/": {
-  "hash": "d79386c0a9e4f820ef3a2cad912dd9e13deececf230d31031388ca8493bcfd28",
+  "hash": "a8284dd44f84bbb27b33a0b79b0c5612e9aedee82e73da7235bc48ff44b5c487",
   "lastmod": "2026-12-14"
  },
  "/download/": {
-  "hash": "80d9adbf9915cd7123bb171492fe0fa55585252d3300d2edc5b452f9e689d5b3",
+  "hash": "9faf20616eec75d41249bea263115249284207bdb5c54f0f76c7b26fdba8f00d",
   "lastmod": "2026-12-14"
  },
  "/features/": {
-  "hash": "235658fd30e3bf5e91fb3147d13cd04e3af26a0bb87567d23764240609a6f32d",
+  "hash": "b2de65ebc162a9ca16631926c3391f8f21130e39995cd1cfc5851882374c2d21",
   "lastmod": "2026-12-14"
  },
  "/legal/": {
-  "hash": "a0936f06462a97cb8dfec703d4e6da27a6eec30b6b246712539e3cb643ac4a21",
+  "hash": "5e4c257ff81b80e74aa24cef4b4ff3ceb51fb6f2bb9b000a95e1a78ab8d7ee2d",
   "lastmod": "2026-12-14"
  },
  "/patch-notes/": {
-  "hash": "3e7654d4b5cb00a9676eda1df3901532adf04a9fd6669422b86418541f273202",
+  "hash": "c838e319d63b1fc492b2415de435965092d2127100212a87e7cc39b4f27f1e5f",
   "lastmod": "2026-12-14"
  },
  "/privacy/": {
-  "hash": "1840668708f2f5bef681877e8b32a0ce45bc8c4b33b3bc49824b6e1641b84754",
+  "hash": "199c72bcb15e8f1e82124b3a14d41b37364bacb55d2aa014cb3993a19bb740cc",
   "lastmod": "2026-12-14"
  },
  "/safety/": {
-  "hash": "4d29ae2a71b1cf75d7fda35270107e1254c3b27ebbebe56579eb5243416e5649",
+  "hash": "46f123f83a084eee11d4d6f94229d2c5172f8d5517625d8213789ac67fb60527",
   "lastmod": "2026-12-14"
  },
  "/stats/": {
-  "hash": "38a75d93699b3bca8cce7f588f075a18a08f74fe6d95545db48ccee825dea0a5",
+  "hash": "61c52c7aac0982f59bbf076ab3bf7e92fa71bb5ce99185d366d1a197cf6b584d",
   "lastmod": "2026-12-14"
  }
 }

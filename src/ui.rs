@@ -123,7 +123,8 @@ impl App {
         let mut fails = 0;
         for i in 0..self.list.len() {
             let b = &self.list[i];
-            if (only_recommended && !b.recommended) || self.state[i] == Status::On {
+            // "Not recommended" boosts are only ever switched on one by one
+            if (only_recommended && !b.recommended) || boosts::not_recommended(b.id) || self.state[i] == Status::On {
                 continue;
             }
             if self.set(i, true) {
@@ -166,7 +167,7 @@ impl App {
                 if ui.button(RichText::new("Apply recommended").strong()).clicked() {
                     self.apply_many(true);
                 }
-                if ui.button("Turn on all").clicked() {
+                if ui.button("Turn on all").on_hover_text("Everything except the switches marked \"Not recommended\"").clicked() {
                     self.apply_many(false);
                 }
                 if !self.backup.orig.is_empty() {
@@ -285,6 +286,9 @@ impl App {
                 ui.label(RichText::new(b.name).strong());
                 if b.recommended {
                     badge(ui, "Recommended", ACCENT);
+                }
+                if boosts::not_recommended(b.id) {
+                    badge(ui, "Not recommended", AMBER);
                 }
                 if st == Status::On && self.first.on_before.iter().any(|x| x == b.id) && !self.backup.changed_by_us(b) {
                     badge(ui, "Set before Floppa Chrome", BLUE);

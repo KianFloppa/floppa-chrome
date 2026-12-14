@@ -68,6 +68,7 @@ def boosts():
 
 
 BOOSTS = boosts()
+NOT_RECOMMENDED = re.findall(r'"([a-z_]+)"', re.search(r"pub const NOT_RECOMMENDED: &\[&str\] = &\[(.*?)\];", (ROOT / "src" / "boosts.rs").read_text(encoding="utf-8")).group(1))
 VERSION = json.loads((OUT / "version.json").read_text(encoding="utf-8"))
 LOG = json.loads((OUT / "changelog.json").read_text(encoding="utf-8"))
 EXE_MB = (OUT / "FloppaChrome.exe").stat().st_size / 1_000_000
@@ -292,7 +293,10 @@ def features():
             continue
         lis = []
         for b in items:
-            tags = '<span class="tag rec">Recommended</span>' if b["rec"] else '<span class="tag">Optional</span>'
+            if b["id"] in NOT_RECOMMENDED:
+                tags = '<span class="tag">Not recommended</span>'
+            else:
+                tags = '<span class="tag rec">Recommended</span>' if b["rec"] else '<span class="tag">Optional</span>'
             warn = f'<p class="small">What you give up: {e(b["warn"])}</p>' if b["warn"] else ""
             pol = ", ".join(f"<code>{e(p)}</code>" for p in b["policies"])
             lis.append(f'<li id="{e(b["id"])}"><h3>{e(b["name"])}</h3><p class="tags">{tags}</p><p>{e(b["desc"])}</p>{warn}<p class="small">Chrome setting: {pol}</p></li>')

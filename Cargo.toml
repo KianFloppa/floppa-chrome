@@ -1,6 +1,6 @@
 [package]
 name = "floppa-chrome"
-version = "0.2.0"
+version = "0.2.1"
 license = "MIT"
 edition = "2021"
 description = "Floppa Chrome - makes Google Chrome private and fast with Chrome's own settings, fully reversible"

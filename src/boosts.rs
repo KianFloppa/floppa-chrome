@@ -61,6 +61,15 @@ pub struct Boost {
 
 use PVal::*;
 
+/// Boosts that are possible but not recommended: shown with a "Not recommended" label and never switched on by
+/// "Apply recommended" or "Turn on all", only one by one (owner's decision 2026-12-14: by default Floppa Chrome
+/// must not limit Chrome's RAM or lower its priority).
+pub const NOT_RECOMMENDED: &[&str] = &["chrome_yields", "memory_cap"];
+
+pub fn not_recommended(id: &str) -> bool {
+    NOT_RECOMMENDED.contains(&id)
+}
+
 pub fn all() -> &'static [Boost] {
     ALL
 }
@@ -463,6 +472,14 @@ mod tests {
         for b in l {
             assert!(!b.writes.is_empty());
             assert!(!b.recommended || b.warning.is_none(), "{} is recommended but has a warning", b.id);
+        }
+    }
+
+    #[test]
+    fn not_recommended_are_optional_with_warning() {
+        for id in NOT_RECOMMENDED {
+            let b = all().iter().find(|b| b.id == *id).expect("unknown id in NOT_RECOMMENDED");
+            assert!(!b.recommended && b.warning.is_some(), "{id}");
         }
     }
 

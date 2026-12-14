@@ -1,7 +1,7 @@
 {
-  "version": "0.2.0",
-  "sha256": "1d786ec8e8a92047b79943b635a8325aec1d001a575498cb06e15b09ce8a07af",
+  "version": "0.2.1",
+  "sha256": "bc4454b91542a19ea41858778efef662c31c576e566f9348ad19ccde39011275",
   "file": "FloppaChrome.exe",
-  "notes": "New: While gaming group for when Chrome stays open while you play. Background tabs freeze and wake up less, no network or time checks in the background, and optional: Chrome gives way to your game (lower CPU and disk priority, sound stays smooth), a 4 GB RAM limit for Chrome, Memory Saver at maximum, Google Cast off and no video autoplay. The app now also checks for updates every 30 minutes while it's open and shows what's new after updating. Switches that Floppa Boost also changes are marked.",
-  "date": "2026-12-12"
+  "notes": "\"Chrome gives way to your game\" (lower priority) and the 4 GB RAM limit are now marked Not recommended, and \"Turn on all\" leaves them off. You can still switch them on one by one.",
+  "date": "2026-12-14"
 }
